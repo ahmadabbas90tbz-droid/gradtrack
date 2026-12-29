@@ -1,0 +1,27 @@
+# Prevent directory browsing
+Options -Indexes
+
+# Block sensitive root files, hidden files, environment files, backups, and configs
+<FilesMatch "^\.|\.(env|env\..*|sql|log|md|json|lock|bak|old|tmp|yml|yaml|ini|sh|bat)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Prevent direct access to non-public internal directories
+    RewriteRule ^(app|config|database|docs|storage|tests|scratch|views)/ - [F,L,NC]
+
+    # Explicit route for cron.php if called at root level on shared hosts
+    RewriteRule ^cron\.php$ public/cron.php [L,QSA]
+
+    # Rewrite all public traffic to the public/ directory
+    RewriteRule ^$ public/ [L]
+    RewriteRule (.*) public/$1 [L]
+</IfModule>
