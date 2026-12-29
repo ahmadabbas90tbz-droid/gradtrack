@@ -1,0 +1,5344 @@
+/* ==============================================================================
+   GradTrack Custom Design System
+   Modern Academic SaaS Styling
+   ============================================================================== */
+
+:root {
+    --gt-primary: #0284c7;
+    --gt-primary-hover: #0369a1;
+    --gt-primary-subtle: #f0f9ff;
+    --gt-secondary: #475569;
+    --gt-success: #16a34a;
+    --gt-warning: #d97706;
+    --gt-danger: #dc2626;
+    --gt-dark: #0f172a;
+    --gt-light: #f8fafc;
+    --gt-border: #e2e8f0;
+    --gt-card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+    --gt-hover-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+}
+
+html {
+    overflow-x: clip;
+    max-width: 100vw;
+}
+
+body {
+    background-color: #f1f5f9;
+    color: #1e293b;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: clip;
+    max-width: 100vw;
+    width: 100%;
+}
+
+/* ==========================================================================
+   Navbar & User Profile Dropdown
+   ========================================================================== */
+.navbar-gt {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    background: #ffffff;
+    border-bottom: 1px solid var(--gt-border);
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04);
+    max-width: 100%;
+}
+
+.navbar-gt .nav-link {
+    white-space: nowrap !important;
+    font-size: 0.88rem;
+    font-weight: 500;
+    padding-left: 0.65rem;
+    padding-right: 0.65rem;
+    color: #475569;
+    border-radius: 6px;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.navbar-gt .nav-link:hover,
+.navbar-gt .nav-link:focus {
+    color: var(--gt-primary);
+    background-color: rgba(2, 132, 199, 0.05);
+}
+
+.navbar-gt .nav-link.active {
+    color: var(--gt-primary);
+    font-weight: 600;
+}
+
+.navbar-brand-gt {
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--gt-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navbar-brand-gt .brand-icon {
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, #0284c7, #0369a1);
+    color: white;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.navbar-brand-gt .brand-logo-img {
+    height: 38px;
+    max-height: 38px;
+    width: auto;
+    max-width: 220px;
+    object-fit: contain;
+    display: block;
+    transition: opacity 0.2s ease-in-out;
+}
+
+/* User Profile Avatar Button */
+.user-avatar-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: #f1f5f9;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+    padding: 0;
+    cursor: pointer;
+    transition: all 0.15s ease-in-out;
+}
+
+.user-avatar-btn:hover,
+.user-avatar-btn:focus,
+.user-avatar-btn[aria-expanded="true"] {
+    background-color: #e2e8f0;
+    color: var(--gt-primary);
+    border-color: var(--gt-primary);
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+    outline: none;
+}
+
+.user-avatar-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    font-size: 1.15rem;
+}
+
+/* Notification Action Button */
+.nav-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+    position: relative;
+    transition: all 0.15s ease-in-out;
+    text-decoration: none;
+}
+
+.nav-icon-btn:hover,
+.nav-icon-btn:focus {
+    background-color: #f8fafc;
+    color: var(--gt-primary);
+    border-color: #cbd5e1;
+}
+
+/* Remove caret arrow when requested */
+.dropdown-toggle-no-caret::after,
+.user-avatar-btn::after,
+.gt-topbar-user-btn::after {
+    display: none !important;
+}
+
+/* User Dropdown Menu & Navbar Dropdown Menus */
+.user-profile-dropdown,
+.navbar-gt .dropdown-menu {
+    border: 1px solid rgba(226, 232, 240, 0.95) !important;
+    border-radius: 10px !important;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05) !important;
+    z-index: 1060 !important;
+    padding: 6px 0;
+}
+
+.navbar-gt .dropdown-item {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: #334155;
+    padding: 8px 16px;
+    transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.navbar-gt .dropdown-item:hover,
+.navbar-gt .dropdown-item:focus {
+    background-color: #f1f5f9;
+    color: var(--gt-primary);
+}
+
+.navbar-gt .dropdown-item.text-danger:hover,
+.navbar-gt .dropdown-item.text-danger:focus {
+    background-color: #fef2f2;
+    color: #dc2626 !important;
+}
+
+/* Mobile Toggler Button */
+.navbar-gt .navbar-toggler {
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    color: #475569;
+    transition: all 0.15s ease-in-out;
+}
+
+.navbar-gt .navbar-toggler:focus {
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+    outline: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1199.98px) {
+    .navbar-gt .navbar-collapse {
+        background: #ffffff;
+        padding: 12px 0 16px;
+        border-top: 1px solid #f1f5f9;
+        margin-top: 10px;
+    }
+
+    .navbar-gt .nav-link {
+        padding: 9px 14px;
+        border-radius: 8px;
+    }
+
+    .navbar-gt .dropdown-menu {
+        border: none !important;
+        box-shadow: none !important;
+        background-color: #f8fafc;
+        border-radius: 8px !important;
+        margin-left: 8px;
+        margin-right: 8px;
+        padding: 4px 0;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .navbar-brand-gt .brand-logo-img {
+        height: 32px;
+        max-height: 32px;
+        max-width: 140px;
+    }
+}
+
+/* Cards */
+.gt-card {
+    background: #ffffff;
+    border: 1px solid var(--gt-border);
+    border-radius: 12px;
+    box-shadow: var(--gt-card-shadow);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.gt-card-header {
+    background: #ffffff;
+    border-bottom: 1px solid var(--gt-border);
+    padding: 16px 20px;
+    font-weight: 600;
+}
+
+/* Badges */
+.badge-status-pending-verification {
+    background-color: #fef3c7;
+    color: #92400e;
+    font-weight: 600;
+}
+
+.badge-status-pending-approval {
+    background-color: #e0f2fe;
+    color: #0369a1;
+    font-weight: 600;
+}
+
+.badge-status-active {
+    background-color: #dcfce7;
+    color: #166534;
+    font-weight: 600;
+}
+
+.badge-status-rejected {
+    background-color: #fee2e2;
+    color: #991b1b;
+    font-weight: 600;
+}
+
+.badge-status-suspended {
+    background-color: #f1f5f9;
+    color: #475569;
+    font-weight: 600;
+}
+
+.badge-role-admin {
+    background-color: #ede9fe;
+    color: #5b21b6;
+    font-weight: 600;
+}
+
+.badge-role-supervisor {
+    background-color: #e0e7ff;
+    color: #3730a3;
+    font-weight: 600;
+}
+
+.badge-role-student {
+    background-color: #e0f2fe;
+    color: #075985;
+    font-weight: 600;
+}
+
+/* Form Controls */
+.form-label {
+    font-weight: 600;
+    color: #334155;
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+}
+
+.form-control,
+.form-select {
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    padding: 10px 14px;
+    font-size: 0.95rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--gt-primary);
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+}
+
+.form-control.is-invalid,
+.form-select.is-invalid {
+    border-color: var(--gt-danger);
+    background-image: none;
+}
+
+.invalid-feedback {
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* Buttons */
+.btn-gt-primary {
+    background-color: var(--gt-primary);
+    border-color: var(--gt-primary);
+    color: #ffffff;
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 10px 18px;
+    transition: background-color 0.15s ease;
+}
+
+.btn-gt-primary:hover {
+    background-color: var(--gt-primary-hover);
+    border-color: var(--gt-primary-hover);
+    color: #ffffff;
+}
+
+/* Metric Cards */
+.metric-card {
+    border-radius: 12px;
+    border: 1px solid var(--gt-border);
+    background: #ffffff;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.metric-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+}
+
+.metric-icon.blue {
+    background: #e0f2fe;
+    color: #0284c7;
+}
+
+.metric-icon.green {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.metric-icon.amber {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.metric-icon.red {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.metric-icon.purple {
+    background: #ede9fe;
+    color: #7c3aed;
+}
+
+.metric-icon.cyan {
+    background: #e0f2fe;
+    color: #0284c7;
+}
+
+.metric-icon.teal {
+    background: #ccfbf1;
+    color: #0d9488;
+}
+
+.metric-icon.indigo {
+    background: #e0e7ff;
+    color: #4f46e5;
+}
+
+.min-w-0 {
+    min-width: 0 !important;
+}
+
+.metric-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--gt-dark);
+}
+
+.metric-label {
+    font-size: 0.85rem;
+    color: #64748b;
+    font-weight: 500;
+}
+
+/* Clickable Dashboard, KPI, and Metric Cards */
+.gt-card-clickable,
+a.gt-card,
+a.metric-card,
+.metric-card.gt-card-clickable,
+.gt-kpi-clickable {
+    cursor: pointer;
+    text-decoration: none !important;
+    color: inherit !important;
+    transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.18s ease;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+a.metric-card {
+    display: flex;
+}
+
+a.gt-card {
+    display: block;
+}
+
+.gt-card-clickable:hover,
+a.gt-card:hover,
+a.metric-card:hover,
+.metric-card.gt-card-clickable:hover,
+.gt-kpi-clickable:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.10) !important;
+    text-decoration: none !important;
+    color: inherit !important;
+}
+
+.gt-card-clickable:active,
+a.gt-card:active,
+a.metric-card:active,
+.metric-card.gt-card-clickable:active,
+.gt-kpi-clickable:active {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.07) !important;
+}
+
+.gt-card-clickable:focus-visible,
+a.gt-card:focus-visible,
+a.metric-card:focus-visible,
+.metric-card.gt-card-clickable:focus-visible,
+.gt-kpi-clickable:focus-visible {
+    outline: 2px solid var(--gt-primary, #2563eb);
+    outline-offset: 3px;
+}
+
+/* Skills Grid */
+.skills-selector-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+}
+
+.skill-item-card {
+    border: 1px solid var(--gt-border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    background: #ffffff;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.skill-item-card.selected {
+    border-color: var(--gt-primary);
+    background-color: #f0f9ff;
+}
+
+/* Responsive Table */
+.gt-table {
+    margin-bottom: 0;
+}
+
+.gt-table th {
+    background-color: #f8fafc;
+    color: #475569;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--gt-border);
+}
+
+.gt-table td {
+    padding: 14px 16px;
+    vertical-align: middle;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+/* Footer */
+footer {
+    margin-top: auto;
+    background: #ffffff;
+    border-top: 1px solid var(--gt-border);
+    padding: 20px 0;
+    color: #64748b;
+    font-size: 0.875rem;
+}
+
+/* ==============================================================================
+   Breadcrumb Navigation Link Styling
+   Scoped strictly to breadcrumb links across all portals (Admin, Supervisor,
+   Co-Supervisor, Student) on both desktop and mobile.
+   Removes text underlines and text-decoration across all interaction states
+   (normal, link, visited, hover, active, focus) while preserving the blue
+   link color, font styling, pointer cursor, and accessible keyboard focus ring.
+   ============================================================================== */
+.breadcrumb-item a,
+.breadcrumb a,
+nav[aria-label="breadcrumb"] a {
+    text-decoration: none !important;
+    cursor: pointer;
+    color: var(--bs-link-color, var(--gt-primary, #0284c7));
+    font-weight: inherit;
+    transition: color 0.15s ease-in-out;
+}
+
+.breadcrumb-item a:link,
+.breadcrumb a:link,
+nav[aria-label="breadcrumb"] a:link,
+.breadcrumb-item a:visited,
+.breadcrumb a:visited,
+nav[aria-label="breadcrumb"] a:visited {
+    text-decoration: none !important;
+    color: var(--bs-link-color, var(--gt-primary, #0284c7));
+}
+
+.breadcrumb-item a:hover,
+.breadcrumb a:hover,
+nav[aria-label="breadcrumb"] a:hover {
+    text-decoration: none !important;
+    color: var(--bs-link-hover-color, var(--gt-primary-hover, #0369a1));
+}
+
+.breadcrumb-item a:active,
+.breadcrumb a:active,
+nav[aria-label="breadcrumb"] a:active {
+    text-decoration: none !important;
+    color: var(--bs-link-hover-color, var(--gt-primary-hover, #0369a1));
+}
+
+.breadcrumb-item a:focus,
+.breadcrumb a:focus,
+nav[aria-label="breadcrumb"] a:focus {
+    text-decoration: none !important;
+}
+
+.breadcrumb-item a:focus-visible,
+.breadcrumb a:focus-visible,
+nav[aria-label="breadcrumb"] a:focus-visible {
+    text-decoration: none !important;
+    outline: 2px solid var(--gt-primary, #0284c7);
+    outline-offset: 2px;
+    border-radius: 3px;
+}
+
+/* ==============================================================================
+   Breadcrumb Bar & Unified Smart Back Button
+   ============================================================================== */
+.gt-breadcrumb-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 0.75rem;
+    width: 100%;
+    max-width: 100%;
+}
+
+.gt-breadcrumb-nav {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.gt-breadcrumb-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: 0.125rem;
+    margin-bottom: 0;
+    font-size: 0.875rem;
+}
+
+.gt-breadcrumb-actions {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
+
+.gt-breadcrumb-back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    min-height: 34px;
+    padding: 0.375rem 0.875rem;
+    border-radius: 0.5rem;
+    border: 1px solid #bae6fd;
+    background-color: #ffffff;
+    color: var(--gt-primary-hover, #0369a1);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    text-decoration: none !important;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.gt-breadcrumb-back-btn i {
+    font-size: 0.9rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+}
+
+.gt-breadcrumb-back-btn:hover {
+    background-color: var(--gt-primary-subtle, #f0f9ff);
+    border-color: var(--gt-primary, #0284c7);
+    color: #0c4a6e;
+    text-decoration: none !important;
+    box-shadow: 0 2px 4px rgba(2, 132, 199, 0.12);
+}
+
+.gt-breadcrumb-back-btn:active {
+    transform: translateY(1px);
+    background-color: #e0f2fe;
+    border-color: var(--gt-primary-hover, #0369a1);
+    color: #0c4a6e;
+    text-decoration: none !important;
+}
+
+.gt-breadcrumb-back-btn:focus-visible {
+    outline: 2px solid var(--gt-primary, #0284c7);
+    outline-offset: 2px;
+    background-color: var(--gt-primary-subtle, #f0f9ff);
+    border-color: var(--gt-primary, #0284c7);
+    color: #0c4a6e;
+    text-decoration: none !important;
+}
+
+@media (max-width: 767.98px) {
+    .gt-breadcrumb-row {
+        gap: 0.5rem 0.625rem;
+    }
+
+    .gt-breadcrumb-list {
+        font-size: 0.8125rem;
+    }
+
+    .gt-breadcrumb-back-btn {
+        min-height: 36px;
+        padding: 0.4375rem 0.875rem;
+        font-size: 0.8125rem;
+    }
+}
+
+/* ==============================================================================
+   GradTrack Phase 3: Chat & Real-Time Communication System
+   ============================================================================== */
+.chat-window-card {
+    background: #ffffff;
+    border: 1px solid var(--gt-border);
+    border-radius: 12px;
+    box-shadow: var(--gt-card-shadow);
+    display: flex;
+    flex-direction: column;
+    height: 76vh;
+    min-height: 580px;
+    overflow: hidden;
+}
+
+.chat-header {
+    background: #ffffff;
+    border-bottom: 1px solid var(--gt-border);
+    padding: 1rem 1.25rem;
+    z-index: 10;
+}
+
+.chat-messages-container {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    background: #f8fafc;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    scroll-behavior: smooth;
+}
+
+.chat-date-separator {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 0.85rem 0;
+}
+
+.chat-date-separator::before,
+.chat-date-separator::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.chat-date-separator span {
+    padding: 2px 14px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: #e2e8f0;
+    border-radius: 12px;
+}
+
+.chat-message-row {
+    display: flex;
+    width: 100%;
+}
+
+.chat-message-row.chat-outgoing {
+    justify-content: flex-end;
+}
+
+.chat-message-row.chat-incoming {
+    justify-content: flex-start;
+}
+
+.chat-bubble {
+    max-width: 78%;
+    border-radius: 14px;
+    padding: 0.75rem 1rem;
+    position: relative;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    word-break: break-word;
+}
+
+.chat-outgoing .chat-bubble {
+    background: #0284c7;
+    color: #ffffff;
+    border-bottom-right-radius: 3px;
+}
+
+.chat-outgoing .chat-bubble a {
+    color: #e0f2fe;
+}
+
+.chat-outgoing .chat-meta {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.72rem;
+    margin-top: 4px;
+    text-align: right;
+}
+
+.chat-incoming .chat-bubble {
+    background: #ffffff;
+    color: #1e293b;
+    border: 1px solid #e2e8f0;
+    border-bottom-left-radius: 3px;
+}
+
+.chat-incoming .chat-sender-header {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.chat-incoming .chat-sender-header .sender-username {
+    font-family: monospace;
+    font-weight: normal;
+    color: #64748b;
+    font-size: 0.78rem;
+}
+
+.chat-incoming .chat-meta {
+    color: #94a3b8;
+    font-size: 0.72rem;
+    margin-top: 4px;
+}
+
+.chat-attachments-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.chat-attachment-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    text-decoration: none;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.chat-outgoing .chat-attachment-card {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+}
+
+.chat-outgoing .chat-attachment-card:hover {
+    background: rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+}
+
+.chat-incoming .chat-attachment-card {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    color: #1e293b;
+}
+
+.chat-incoming .chat-attachment-card:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+.chat-attachment-img-preview {
+    max-width: 280px;
+    max-height: 200px;
+    border-radius: 8px;
+    object-fit: cover;
+    margin-top: 6px;
+    display: block;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.chat-footer {
+    background: #ffffff;
+    border-top: 1px solid var(--gt-border);
+    padding: 0.85rem 1.25rem;
+}
+
+.attachment-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 20px;
+    padding: 4px 10px;
+    font-size: 0.78rem;
+    color: #334155;
+}
+
+.attachment-chip .btn-remove {
+    background: none;
+    border: none;
+    color: #dc2626;
+    padding: 0;
+    cursor: pointer;
+    font-size: 0.85rem;
+    line-height: 1;
+}
+
+@media (max-width: 768px) {
+    .chat-window-card {
+        height: 82vh;
+    }
+
+    .chat-bubble {
+        max-width: 90%;
+    }
+}
+
+/* ==========================================================================
+   Clean Form-Only Page Layout & Compact Form Cards
+   ========================================================================== */
+.form-only-main {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem 1rem;
+    background: #f8fafc;
+}
+
+.form-only-container {
+    width: 100%;
+    margin: auto 0;
+}
+
+.gt-auth-card,
+.gt-form-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+    overflow: visible;
+}
+
+.gt-form-compact .form-label {
+    font-size: 0.84rem;
+    margin-bottom: 3px;
+    font-weight: 600;
+}
+
+.gt-form-compact .form-control,
+.gt-form-compact .form-select {
+    padding: 7px 12px;
+    font-size: 0.9rem;
+    border-radius: 7px;
+}
+
+.gt-form-compact .input-group-text {
+    padding: 7px 10px;
+    font-size: 0.9rem;
+    border-radius: 7px;
+}
+
+.gt-form-compact .form-text {
+    font-size: 0.76rem;
+    margin-top: 2px;
+}
+
+@media (max-width: 575.98px) {
+    .form-only-main {
+        padding: 1rem 0.5rem;
+    }
+
+    .gt-auth-card,
+    .gt-form-card {
+        border-radius: 12px;
+        padding: 1.25rem !important;
+    }
+}
+
+/* ==========================================================================
+   GradTrack Website-Native Alert Banners & Custom Toast Component
+   ========================================================================== */
+.gt-alert-banner {
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    animation: gtSlideDown 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes gtSlideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.gt-alert-danger {
+    background-color: #fef2f2 !important;
+    border-color: #fecaca !important;
+    color: #991b1b !important;
+}
+
+.gt-alert-danger .gt-alert-icon-wrapper {
+    color: #dc2626;
+}
+
+.gt-alert-danger .gt-alert-title {
+    color: #991b1b;
+}
+
+.gt-alert-success {
+    background-color: #ecfdf5 !important;
+    border-color: #a7f3d0 !important;
+    color: #065f46 !important;
+}
+
+.gt-alert-success .gt-alert-icon-wrapper {
+    color: #10b981;
+}
+
+.gt-alert-success .gt-alert-title {
+    color: #065f46;
+}
+
+.gt-alert-warning {
+    background-color: #fffbeb !important;
+    border-color: #fde68a !important;
+    color: #92400e !important;
+}
+
+.gt-alert-warning .gt-alert-icon-wrapper {
+    color: #f59e0b;
+}
+
+.gt-alert-warning .gt-alert-title {
+    color: #92400e;
+}
+
+.gt-alert-info {
+    background-color: #f0f9ff !important;
+    border-color: #bae6fd !important;
+    color: #075985 !important;
+}
+
+.gt-alert-info .gt-alert-icon-wrapper {
+    color: #0284c7;
+}
+
+.gt-alert-info .gt-alert-title {
+    color: #075985;
+}
+
+/* Custom GradTrack Floating Toast & Non-Obstructive Responsive Container */
+.gt-toast-container {
+    top: 16px;
+    right: 16px;
+    z-index: 1095;
+    max-width: min(420px, calc(100vw - 24px));
+    pointer-events: none;
+}
+
+.gt-toast-container .gt-toast {
+    pointer-events: auto;
+}
+
+body.gt-student-body .gt-toast-container,
+body.gt-supervisor-body .gt-toast-container,
+body.gt-admin-body .gt-toast-container {
+    top: 76px;
+    right: 20px;
+}
+
+@media (max-width: 767.98px) {
+
+    .gt-toast-container,
+    body.gt-student-body .gt-toast-container,
+    body.gt-supervisor-body .gt-toast-container,
+    body.gt-admin-body .gt-toast-container {
+        top: 64px;
+        right: 12px;
+        left: 12px;
+        max-width: none;
+        width: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .gt-toast-container .gt-toast {
+        min-width: 0;
+        max-width: 100%;
+        width: 100%;
+    }
+}
+
+.gt-toast {
+    min-width: 300px;
+    max-width: 440px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.12), 0 8px 10px -6px rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-left: 4px solid #2563eb !important;
+    overflow: hidden;
+    animation: gtToastSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gt-toast-success {
+    border-left-color: #10b981 !important;
+}
+
+.gt-toast-error {
+    border-left-color: #ef4444 !important;
+}
+
+.gt-toast-warning {
+    border-left-color: #f59e0b !important;
+}
+
+.gt-toast-info {
+    border-left-color: #0284c7 !important;
+}
+
+@keyframes gtToastSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+
+/* ==============================================================================
+   GradTrack Student Panel UI/UX Redesign
+   Desktop Left Sidebar, Light Header, and Mobile Responsive Design System
+   ============================================================================== */
+
+body.gt-student-body,
+body.gt-supervisor-body,
+body.gt-admin-body {
+    background-color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.gt-student-app-wrapper,
+.gt-supervisor-app-wrapper,
+.gt-admin-app-wrapper {
+    display: flex;
+    min-height: 100vh;
+    background-color: #f8fafc;
+    position: relative;
+    width: 100%;
+}
+
+/* -------------------------------------------------------------------------
+   1. Desktop Left Sidebar (Approved Premium Dark-Navy Architecture)
+   ------------------------------------------------------------------------- */
+.gt-student-sidebar,
+.gt-supervisor-sidebar,
+.gt-admin-sidebar {
+    width: 272px;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1040;
+    background-color: #0b1530;
+    background-image:
+        radial-gradient(circle at 22% 10%, rgba(22, 132, 255, 0.14) 0%, transparent 44%),
+        linear-gradient(180deg, #071129 0%, #0b1838 52%, #07122c 100%);
+    color: #cbd5e1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    border-right: 1px solid rgba(56, 189, 248, 0.10);
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.gt-student-sidebar::-webkit-scrollbar,
+.gt-supervisor-sidebar::-webkit-scrollbar,
+.gt-admin-sidebar::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+.gt-sidebar-wave-bg {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 96px;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.gt-sidebar-wave-bg svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.gt-sidebar-brand-container {
+    position: relative;
+    z-index: 2;
+    padding: 1.15rem 1.05rem 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    flex-shrink: 0;
+}
+
+.gt-sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    min-width: 0;
+    flex: 1;
+}
+
+.gt-sidebar-logo-wrap {
+    width: 56px;
+    height: 56px;
+    min-width: 56px;
+    max-width: 56px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.gt-sidebar-brand-svg {
+    width: 52px;
+    height: 52px;
+    max-width: 100%;
+    max-height: 100%;
+    display: block;
+    object-fit: contain;
+    filter: drop-shadow(0 3px 10px rgba(22, 132, 255, 0.25));
+}
+
+.gt-sidebar-brand-custom-logo {
+    width: auto;
+    height: auto;
+    max-width: 56px;
+    max-height: 56px;
+    display: block;
+    object-fit: contain;
+    border-radius: 6px;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.28));
+}
+
+.gt-sidebar-brand-divider {
+    width: 1px;
+    height: 42px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.24) 50%, rgba(255, 255, 255, 0.04) 100%);
+    flex-shrink: 0;
+}
+
+.gt-sidebar-brand-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    line-height: 1.15;
+}
+
+.gt-sidebar-wordmark {
+    font-size: 1.22rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+}
+
+.gt-wordmark-grad {
+    color: #ffffff;
+}
+
+.gt-wordmark-track {
+    color: #1684ff;
+    background: linear-gradient(90deg, #1684ff 0%, #38bdf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.gt-sidebar-subtitle {
+    font-size: 0.71rem;
+    font-weight: 500;
+    color: #8da2c0;
+    letter-spacing: 0.01em;
+    margin-top: 0.2rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.gt-sidebar-brand-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: #2563eb;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.25rem;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+    user-select: none;
+}
+
+.gt-sidebar-brand-text {
+    color: #ffffff;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.gt-sidebar-brand-img {
+    height: 36px;
+    max-width: 170px;
+    object-fit: contain;
+}
+
+.gt-sidebar-portal-tag {
+    position: relative;
+    z-index: 2;
+    padding: 0.7rem 1.05rem 0.15rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+}
+
+.gt-portal-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.69rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    padding: 0.26rem 0.65rem;
+    border-radius: 999px;
+}
+
+.gt-portal-pill-supervisor {
+    background: rgba(37, 99, 235, 0.16);
+    color: #93c5fd;
+    border: 1px solid rgba(59, 130, 246, 0.30);
+}
+
+.gt-portal-pill-cosup {
+    background: rgba(14, 165, 233, 0.16);
+    color: #7dd3fc;
+    border: 1px solid rgba(56, 189, 248, 0.30);
+}
+
+.gt-portal-pill-admin {
+    background: rgba(239, 68, 68, 0.14);
+    color: #fca5a5;
+    border: 1px solid rgba(248, 113, 113, 0.28);
+}
+
+.gt-sidebar-close-btn {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    font-size: 1.25rem;
+    padding: 0.25rem;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.gt-sidebar-menu-wrapper {
+    position: relative;
+    z-index: 2;
+    padding: 0.95rem 0.9rem;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.gt-sidebar-menu-wrapper::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+.gt-sidebar-menu-wrapper.is-animating {
+    overflow-y: hidden !important;
+}
+
+.gt-sidebar-section-title {
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #64748b;
+    padding: 0.75rem 0.95rem 0.3rem;
+    margin-top: 0.35rem;
+    user-select: none;
+}
+
+.gt-sidebar-item {
+    margin-bottom: 0.3rem;
+}
+
+.gt-sidebar-link {
+    display: flex;
+    align-items: center;
+    padding: 0.72rem 0.95rem;
+    border-radius: 12px;
+    color: #cbd5e1;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.005em;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.18s ease;
+    position: relative;
+}
+
+.gt-sidebar-link:hover {
+    color: #ffffff;
+    background-color: #172b54;
+    transform: translateX(2px);
+}
+
+.gt-sidebar-link:focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 1px;
+}
+
+.gt-sidebar-link.active {
+    color: #ffffff;
+    background: linear-gradient(90deg, #1b6ef3 0%, #1678ff 100%);
+    font-weight: 600;
+    box-shadow: 0 6px 18px rgba(22, 120, 255, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.gt-nav-icon {
+    width: 20px;
+    height: 20px;
+    font-size: 1.15rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 0.8rem;
+    flex-shrink: 0;
+    color: #94b4e0;
+    opacity: 0.95;
+    transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.gt-nav-icon::before,
+.gt-subnav-icon::before {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    line-height: 1;
+}
+
+.gt-sidebar-link:hover .gt-nav-icon,
+.gt-sidebar-link:focus-visible .gt-nav-icon,
+.gt-sidebar-link.active .gt-nav-icon,
+.gt-sidebar-dropdown-toggle:hover .gt-nav-icon,
+.gt-sidebar-dropdown-toggle:focus-visible .gt-nav-icon,
+.gt-sidebar-dropdown-toggle.active-parent .gt-nav-icon,
+.gt-sidebar-dropdown-toggle.expanded .gt-nav-icon {
+    color: #ffffff;
+    opacity: 1;
+}
+
+/* -------------------------------------------------------------------------
+   Sidebar Collapsible Dropdown Navigation (Accordion Structure)
+   ------------------------------------------------------------------------- */
+.gt-sidebar-dropdown {
+    margin-bottom: 0.3rem;
+}
+
+.gt-sidebar-dropdown-toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0.72rem 0.95rem;
+    border-radius: 12px;
+    color: #cbd5e1;
+    background: transparent;
+    border: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.005em;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    text-align: left;
+    position: relative;
+}
+
+.gt-sidebar-dropdown-toggle:hover {
+    color: #ffffff;
+    background-color: #172b54;
+}
+
+.gt-sidebar-dropdown-toggle:focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 1px;
+}
+
+.gt-sidebar-dropdown-toggle.active-parent {
+    color: #ffffff;
+    background: rgba(22, 132, 255, 0.16);
+    border-left: 3px solid #1684ff;
+    font-weight: 600;
+}
+
+.gt-sidebar-dropdown-toggle.expanded {
+    color: #ffffff;
+}
+
+.gt-dropdown-chevron {
+    font-size: 0.78rem;
+    color: #94a3b8;
+    margin-left: auto;
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s ease;
+    flex-shrink: 0;
+}
+
+.gt-sidebar-dropdown-toggle:hover .gt-dropdown-chevron {
+    color: #e2e8f0;
+}
+
+.gt-sidebar-dropdown-toggle.expanded .gt-dropdown-chevron,
+.gt-sidebar-dropdown-toggle[aria-expanded="true"] .gt-dropdown-chevron {
+    transform: rotate(180deg);
+    color: #93c5fd;
+}
+
+.gt-sidebar-submenu {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transition: max-height 0.25s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease, visibility 0.25s;
+    padding-left: 0.72rem;
+    margin: 0 0 0 1.15rem;
+    border-left: 1.5px solid rgba(148, 163, 184, 0.18);
+    will-change: max-height, opacity;
+}
+
+.gt-sidebar-submenu.show {
+    max-height: 540px;
+    opacity: 1;
+    visibility: visible;
+    margin-top: 0.28rem;
+    margin-bottom: 0.38rem;
+}
+
+.gt-sidebar-subitem {
+    margin-bottom: 0.18rem;
+}
+
+.gt-sidebar-sublink {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 0.75rem;
+    border-radius: 9px;
+    color: #b6c6dd;
+    font-size: 0.83rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.18s ease;
+    position: relative;
+}
+
+.gt-sidebar-sublink:hover {
+    color: #ffffff;
+    background-color: rgba(23, 43, 84, 0.85);
+    transform: translateX(2px);
+}
+
+.gt-sidebar-sublink:focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 1px;
+}
+
+.gt-sidebar-sublink.active {
+    color: #ffffff;
+    background: linear-gradient(90deg, #1b6ef3 0%, #1678ff 100%);
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(22, 120, 255, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.gt-subnav-icon {
+    width: 17px;
+    height: 17px;
+    font-size: 0.92rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 0.58rem;
+    flex-shrink: 0;
+    color: #89a7d2;
+    opacity: 0.92;
+    transition: opacity 0.18s ease, color 0.18s ease;
+}
+
+.gt-sidebar-sublink:hover .gt-subnav-icon,
+.gt-sidebar-sublink:focus-visible .gt-subnav-icon,
+.gt-sidebar-sublink.active .gt-subnav-icon {
+    color: #ffffff;
+    opacity: 1;
+}
+
+.gt-subnav-text {
+    line-height: 1.3;
+}
+
+.gt-sidebar-badge {
+    margin-left: auto;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+}
+
+.gt-sidebar-link.active .gt-sidebar-badge,
+.gt-sidebar-sublink.active .gt-sidebar-badge {
+    background: #ffffff;
+    color: #1b6ef3;
+}
+
+.gt-sidebar-footer {
+    position: relative;
+    z-index: 2;
+    padding: 0.95rem 0.95rem 1.35rem;
+    margin-top: auto;
+    border-top: 1px solid rgba(148, 163, 184, 0.10);
+    flex-shrink: 0;
+}
+
+.gt-sidebar-signout-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.72rem 1rem;
+    background: rgba(105, 22, 34, 0.42);
+    border: 1px solid rgba(239, 68, 68, 0.36);
+    border-radius: 12px;
+    color: #fda4af;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+    backdrop-filter: blur(4px);
+}
+
+.gt-sidebar-signout-btn:hover {
+    background: rgba(153, 27, 45, 0.58);
+    color: #ffffff;
+    border-color: rgba(248, 113, 113, 0.65);
+    box-shadow: 0 4px 14px rgba(220, 38, 38, 0.22);
+}
+
+.gt-sidebar-signout-btn:focus-visible {
+    outline: 2px solid #f87171;
+    outline-offset: 2px;
+}
+
+.gt-sidebar-signout-btn .gt-nav-icon {
+    font-size: 1.15rem;
+    margin-right: 0;
+    color: #fb7185;
+    opacity: 1;
+}
+
+.gt-sidebar-signout-btn:hover .gt-nav-icon {
+    color: #fecdd3;
+}
+
+.gt-sidebar-user-pill {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 0.65rem 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.gt-sidebar-user-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.gt-sidebar-user-title {
+    display: block;
+    color: #ffffff;
+    font-size: 0.825rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.gt-sidebar-user-sub {
+    display: block;
+    color: #64748b;
+    font-size: 0.72rem;
+    line-height: 1.2;
+}
+
+/* -------------------------------------------------------------------------
+   2. Main Workspace & Top Header Bar
+   ------------------------------------------------------------------------- */
+.gt-student-main-wrapper,
+.gt-supervisor-main-wrapper,
+.gt-admin-main-wrapper {
+    margin-left: 272px;
+    width: calc(100% - 272px);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.gt-student-topbar,
+.gt-supervisor-topbar,
+.gt-admin-topbar {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.75rem;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+.gt-topbar-search-container {
+    position: relative;
+    width: 300px;
+}
+
+.gt-search-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    font-size: 0.9rem;
+    pointer-events: none;
+}
+
+.gt-topbar-search-input {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 0.45rem 1rem 0.45rem 2.45rem;
+    font-size: 0.875rem;
+    width: 100%;
+    color: #1e293b;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.gt-topbar-search-input:focus {
+    border-color: #93c5fd;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.gt-topbar-notif-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #475569;
+    position: relative;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.gt-topbar-notif-btn:hover {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+.gt-notif-badge-dot {
+    position: absolute;
+    top: 9px;
+    right: 9px;
+    width: 8px;
+    height: 8px;
+    background-color: #ef4444;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+}
+
+.gt-topbar-user-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    background: transparent;
+    border: none;
+    padding: 0.25rem 0.5rem;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.gt-topbar-user-btn::after {
+    display: none !important;
+}
+
+.gt-topbar-user-btn:hover {
+    background: #f8fafc;
+}
+
+.gt-topbar-profile-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    padding: 0.35rem 0.85rem 0.35rem 0.45rem;
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.gt-topbar-profile-pill:hover,
+.gt-topbar-profile-pill:focus {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.gt-topbar-profile-pill::after {
+    display: none !important;
+}
+
+.gt-header-title {
+    color: #0f172a;
+    letter-spacing: -0.01em;
+}
+
+.gt-user-avatar-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #0f172a;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+}
+
+.gt-user-name {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #0f172a;
+    line-height: 1.2;
+}
+
+.gt-user-role {
+    font-size: 0.75rem;
+    color: #64748b;
+    line-height: 1.1;
+}
+
+.gt-user-chevron {
+    color: #94a3b8;
+    font-size: 0.75rem;
+}
+
+.gt-header-dropdown-menu {
+    border-radius: 12px;
+}
+
+/* -------------------------------------------------------------------------
+   3. Mobile Responsive Header & Drawers
+   ------------------------------------------------------------------------- */
+@media (max-width: 991.98px) {
+
+    .gt-student-sidebar,
+    .gt-supervisor-sidebar,
+    .gt-admin-sidebar {
+        transform: translateX(-100%);
+        width: 280px;
+        box-shadow: 0 0 35px rgba(0, 0, 0, 0.3);
+        z-index: 1055;
+    }
+
+    .gt-student-sidebar.show,
+    .gt-supervisor-sidebar.show,
+    .gt-admin-sidebar.show {
+        transform: translateX(0);
+    }
+
+    .gt-sidebar-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.55);
+        z-index: 1050;
+        display: none;
+        backdrop-filter: blur(2px);
+    }
+
+    .gt-sidebar-backdrop.show {
+        display: block;
+    }
+
+    .gt-student-main-wrapper,
+    .gt-supervisor-main-wrapper,
+    .gt-admin-main-wrapper {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .gt-student-topbar,
+    .gt-supervisor-topbar,
+    .gt-admin-topbar {
+        padding: 0 1rem;
+    }
+
+    .gt-mobile-toggle-btn {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        width: 38px;
+        height: 38px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #0f172a;
+        cursor: pointer;
+    }
+}
+
+/* -------------------------------------------------------------------------
+   4. Mobile Bottom Quick Navigation
+   ------------------------------------------------------------------------- */
+.gt-student-bottom-nav,
+.gt-supervisor-bottom-nav,
+.gt-admin-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+    display: none;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 1030;
+    box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.06);
+}
+
+@media (max-width: 767.98px) {
+
+    .gt-student-bottom-nav,
+    .gt-supervisor-bottom-nav,
+    .gt-admin-bottom-nav {
+        display: flex;
+    }
+
+    .gt-student-content-canvas,
+    .gt-supervisor-content-canvas,
+    .gt-admin-content-canvas {
+        padding-bottom: 5.5rem !important;
+    }
+
+    body.gt-admin-body {
+        padding-bottom: 74px !important;
+    }
+}
+
+.gt-bottom-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    font-size: 0.68rem;
+    font-weight: 500;
+    text-decoration: none;
+    gap: 0.15rem;
+    flex: 1;
+    padding: 0.4rem 0;
+    position: relative;
+    transition: color 0.2s ease;
+}
+
+.gt-bottom-nav-item i {
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+.gt-bottom-nav-item.active {
+    color: #2563eb;
+    font-weight: 700;
+}
+
+.gt-bottom-badge {
+    position: absolute;
+    top: 3px;
+    right: calc(50% - 15px);
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 0.6rem;
+    font-weight: 700;
+    border-radius: 999px;
+    padding: 0.08rem 0.35rem;
+}
+
+/* -------------------------------------------------------------------------
+   5. Dashboard Component Styling (Match Reference Image)
+   ------------------------------------------------------------------------- */
+.gt-welcome-card {
+    background: linear-gradient(135deg, #f0f7ff 0%, #e0effe 100%);
+    border: 1px solid #bfdbfe;
+    border-radius: 16px;
+    padding: 1.75rem 2rem;
+    box-shadow: 0 4px 20px -2px rgba(37, 99, 235, 0.08);
+}
+
+.gt-welcome-greeting {
+    display: block;
+    font-size: 0.95rem;
+    color: #475569;
+    font-weight: 500;
+}
+
+.gt-welcome-name {
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin-top: 0.2rem;
+    margin-bottom: 0.35rem;
+    letter-spacing: -0.02em;
+}
+
+.gt-welcome-sub {
+    font-size: 0.9rem;
+    color: #64748b;
+    margin-bottom: 0;
+}
+
+.gt-welcome-quote {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(191, 219, 254, 0.8);
+    border-radius: 12px;
+    padding: 0.65rem 0.95rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #1d4ed8;
+    max-width: 175px;
+    line-height: 1.35;
+}
+
+/* Summary Cards */
+.gt-summary-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 1.25rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.gt-summary-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px -3px rgba(0, 0, 0, 0.06);
+}
+
+.gt-summary-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    margin-bottom: 0.85rem;
+}
+
+.icon-blue {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.icon-green {
+    background: #f0fdf4;
+    color: #16a34a;
+}
+
+.icon-orange {
+    background: #fff7ed;
+    color: #ea580c;
+}
+
+.icon-purple {
+    background: #faf5ff;
+    color: #9333ea;
+}
+
+.icon-red {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.gt-summary-label {
+    font-size: 0.825rem;
+    font-weight: 500;
+    color: #64748b;
+    margin-bottom: 0.25rem;
+}
+
+.gt-summary-value {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 0.85rem;
+    line-height: 1.2;
+}
+
+.gt-summary-link {
+    font-size: 0.825rem;
+    font-weight: 600;
+    color: #2563eb;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: auto;
+    transition: gap 0.2s ease;
+}
+
+.gt-summary-link:hover {
+    gap: 0.55rem;
+    color: #1d4ed8;
+}
+
+/* Dashboard Sections Cards */
+.gt-dash-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 1.25rem 1.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.gt-dash-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.gt-dash-card-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0;
+}
+
+.gt-dash-view-all {
+    font-size: 0.825rem;
+    font-weight: 600;
+    color: #2563eb;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.gt-dash-view-all:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+
+.gt-dash-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #f8fafc;
+    gap: 0.75rem;
+}
+
+.gt-dash-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.gt-item-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.gt-item-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.gt-item-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #0f172a;
+    line-height: 1.25;
+    margin-bottom: 0.2rem;
+}
+
+.gt-item-sub {
+    font-size: 0.78rem;
+    color: #64748b;
+    line-height: 1.2;
+}
+
+.gt-item-meta {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    white-space: nowrap;
+    font-weight: 500;
+}
+
+.gt-status-pill {
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.pill-completed {
+    background: #dcfce7;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+}
+
+.pill-inprogress {
+    background: #e0f2fe;
+    color: #0284c7;
+    border: 1px solid #bae6fd;
+}
+
+.pill-pending {
+    background: #fef3c7;
+    color: #b45309;
+    border: 1px solid #fde68a;
+}
+
+.gt-progress-track {
+    height: 8px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    overflow: hidden;
+    margin-top: 0.75rem;
+}
+
+.gt-progress-fill {
+    background: #2563eb;
+    border-radius: 999px;
+    height: 100%;
+    transition: width 0.4s ease;
+}
+
+/* -------------------------------------------------------------------------
+   6. Redesigned Student Dashboard Components (Admin Reference Standard)
+   ------------------------------------------------------------------------- */
+.gt-welcome-panel {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 1.5rem 1.75rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.gt-welcome-heading {
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.25;
+}
+
+@media (max-width: 767.98px) {
+    .gt-welcome-heading {
+        font-size: 1.35rem;
+    }
+}
+
+.gt-welcome-badge {
+    background-color: #2563eb !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 6px !important;
+    font-size: 0.74rem !important;
+    font-weight: 600 !important;
+    padding: 0.32rem 0.65rem !important;
+    display: inline-flex;
+    align-items: center;
+    line-height: 1.2;
+}
+
+.gt-welcome-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: #eff6ff;
+    color: #2563eb;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 800;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.12);
+}
+
+.gt-meta-chip {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 0.5rem 0.85rem;
+    display: inline-flex;
+    flex-direction: column;
+    min-width: 125px;
+}
+
+.gt-meta-chip-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #64748b;
+    margin-bottom: 0.15rem;
+}
+
+.gt-meta-chip-val {
+    font-size: 0.825rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.2;
+}
+
+/* 4 Academic Summary Cards */
+.gt-stat-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 1.25rem 1.35rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gt-stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px -2px rgba(0, 0, 0, 0.07);
+}
+
+.gt-stat-icon,
+.gt-stat-icon-blue,
+.gt-stat-icon-indigo,
+.gt-stat-icon-teal,
+.gt-stat-icon-purple {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    background: #eff6ff !important;
+    color: #2563eb !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+}
+
+.gt-stat-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #64748b;
+    margin-bottom: 0.35rem;
+    line-height: 1.3;
+}
+
+.gt-stat-value {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.35;
+    margin-bottom: 0.35rem;
+    word-break: break-word;
+}
+
+.gt-stat-meta {
+    font-size: 0.825rem;
+    font-weight: 400;
+    color: #64748b;
+    margin-top: auto;
+    line-height: 1.35;
+}
+
+/* Project Workflow Level-Based Cards */
+.gt-workflow-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 1.5rem 1.75rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.gt-workflow-step {
+    border-radius: 12px;
+    padding: 1.15rem 1.25rem;
+    border: 1px solid #e2e8f0;
+    transition: all 0.2s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.gt-workflow-step.step-completed {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+}
+
+.gt-workflow-step.step-active {
+    background: #eff6ff;
+    border: 2px solid #2563eb;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.1);
+}
+
+.gt-workflow-step.step-locked {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+    opacity: 0.85;
+}
+
+.gt-workflow-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.step-completed .gt-workflow-num {
+    background: #16a34a;
+    color: #ffffff;
+}
+
+.step-active .gt-workflow-num {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.step-locked .gt-workflow-num {
+    background: #cbd5e1;
+    color: #64748b;
+}
+
+.gt-workflow-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 0.2rem;
+}
+
+.gt-workflow-desc {
+    font-size: 0.78rem;
+    color: #64748b;
+    margin-bottom: 0.75rem;
+}
+
+.gt-workflow-status-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+/* Quick Actions Cards */
+.gt-quick-action-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 1.15rem 1.25rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s ease;
+    height: 100%;
+}
+
+.gt-quick-action-card:hover {
+    transform: translateY(-2px);
+    border-color: #93c5fd;
+    box-shadow: 0 8px 18px -3px rgba(37, 99, 235, 0.12);
+    color: inherit;
+}
+
+.gt-quick-action-card.disabled,
+.gt-quick-action-card:disabled {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+    opacity: 0.75;
+    cursor: not-allowed;
+    pointer-events: none;
+    box-shadow: none;
+    transform: none;
+}
+
+.gt-qa-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.gt-qa-icon-blue {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.gt-qa-icon-indigo {
+    background: #eef2ff;
+    color: #4f46e5;
+}
+
+.gt-qa-icon-amber {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.gt-qa-icon-teal {
+    background: #f0fdfa;
+    color: #0d9488;
+}
+
+.gt-qa-title {
+    font-size: 0.925rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 0.15rem;
+}
+
+.gt-qa-desc {
+    font-size: 0.76rem;
+    color: #64748b;
+    margin-bottom: 0;
+}
+
+.gt-qa-arrow {
+    color: #94a3b8;
+    font-size: 0.9rem;
+    margin-left: auto;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.gt-quick-action-card:hover .gt-qa-arrow {
+    color: #2563eb;
+    transform: translateX(3px);
+}
+
+/* -------------------------------------------------------------------------
+   7. Mobile Student Portal Redesign (9-Screen Mobile Experience)
+   ------------------------------------------------------------------------- */
+.gt-mobile-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.gt-mobile-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.gt-mobile-icon-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.gt-mobile-icon-box.bg-light-blue {
+    background: #eff6ff !important;
+    color: #2563eb !important;
+}
+
+.gt-mobile-nav-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    transition: all 0.2s ease;
+}
+
+.gt-mobile-nav-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+    border-color: #cbd5e1;
+}
+
+.gt-info-icon-sm {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: #f8fafc;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+}
+
+.gt-info-label {
+    font-size: 0.74rem;
+    color: #64748b;
+    font-weight: 500;
+    margin-bottom: 0.1rem;
+}
+
+.gt-info-val {
+    font-size: 0.88rem;
+    color: #0f172a;
+    line-height: 1.3;
+}
+
+.gt-chat-avatar-stacked {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    background: #eff6ff;
+    color: #2563eb;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+}
+
+.gt-chat-avatar-stacked.bg-indigo {
+    background: #eef2ff !important;
+    color: #4f46e5 !important;
+}
+
+.gt-profile-avatar-circle {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: #0f172a;
+    color: #ffffff;
+    font-size: 1.75rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+}
+
+.gt-student-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 62px;
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    z-index: 1040;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.gt-bottom-nav-item {
+    flex: 1 1 25%;
+    max-width: 25%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    text-decoration: none;
+    font-size: 0.72rem;
+    font-weight: 500;
+    gap: 2px;
+    position: relative;
+    padding: 6px 2px;
+    transition: color 0.15s ease;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.gt-bottom-nav-item span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    text-align: center;
+    line-height: 1.2;
+}
+
+.gt-bottom-nav-item i {
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+.gt-bottom-nav-item:hover,
+.gt-bottom-nav-item:focus {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.gt-bottom-nav-item:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: -2px;
+    border-radius: 6px;
+}
+
+.gt-bottom-nav-item.active {
+    color: #2563eb !important;
+    font-weight: 600;
+}
+
+.gt-bottom-nav-item.active i {
+    color: #2563eb !important;
+}
+
+.gt-bottom-badge {
+    position: absolute;
+    top: 4px;
+    right: calc(50% - 18px);
+    background: #ef4444;
+    color: #ffffff;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 0.15rem 0.35rem;
+    border-radius: 999px;
+    line-height: 1;
+}
+
+/* Scoped Mobile Media Queries (< 768px) */
+@media (max-width: 767.98px) {
+    body.gt-student-body {
+        padding-bottom: 74px !important;
+    }
+
+    /* Screen 2 Welcome Card Gradient */
+    .gt-welcome-panel {
+        background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%) !important;
+        border: none !important;
+        color: #ffffff !important;
+        padding: 1.35rem 1.25rem !important;
+        box-shadow: 0 4px 16px rgba(37, 99, 235, 0.25) !important;
+        border-radius: 16px !important;
+    }
+
+    .gt-welcome-panel .gt-welcome-heading,
+    #supervisor-welcome-panel .gt-supervisor-welcome-heading {
+        color: #ffffff !important;
+        font-size: 1.45rem !important;
+        line-height: 1.25;
+        overflow-wrap: break-word;
+        word-break: break-word;
+    }
+
+    .gt-welcome-panel p {
+        color: rgba(255, 255, 255, 0.9) !important;
+    }
+
+    .gt-welcome-panel .gt-welcome-badge {
+        background: rgba(255, 255, 255, 0.2) !important;
+        color: #ffffff !important;
+        border: 1px solid rgba(255, 255, 255, 0.3) !important;
+        white-space: normal !important;
+        text-align: left;
+        max-width: 100%;
+        overflow-wrap: break-word;
+        word-break: break-word;
+    }
+
+    /* Mobile Dashboard Greetings: Hide Decorative Avatar & Reclaim Width */
+    #student-welcome-panel .gt-welcome-avatar,
+    #supervisor-welcome-panel .gt-welcome-avatar {
+        display: none !important;
+    }
+
+    /* Mobile Dashboard Info Cards: Balanced 2x2 Grid */
+    #student-welcome-panel .gt-student-meta-grid,
+    #supervisor-welcome-panel .gt-supervisor-meta-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.625rem !important;
+        width: 100%;
+        align-items: stretch !important;
+    }
+
+    #student-welcome-panel .gt-meta-chip,
+    #supervisor-welcome-panel .gt-meta-chip {
+        background: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 12px;
+        padding: 0.625rem 0.75rem;
+        min-width: 0 !important;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    #student-welcome-panel .gt-meta-chip-label,
+    #supervisor-welcome-panel .gt-meta-chip-label {
+        font-size: 0.65rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #64748b;
+        margin-bottom: 0.2rem;
+        line-height: 1.2;
+    }
+
+    #student-welcome-panel .gt-meta-chip-val,
+    #student-welcome-panel .gt-meta-chip-val.text-truncate,
+    #supervisor-welcome-panel .gt-meta-chip-val {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: #0f172a;
+        line-height: 1.3;
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: unset !important;
+        overflow-wrap: break-word;
+        word-break: break-word;
+    }
+}
+
+@media (max-width: 359.98px) {
+
+    #student-welcome-panel,
+    #supervisor-welcome-panel {
+        padding: 1.15rem 1rem !important;
+    }
+
+    #supervisor-welcome-panel .gt-supervisor-welcome-heading {
+        font-size: 1.3rem !important;
+    }
+
+    #student-welcome-panel .gt-student-meta-grid,
+    #supervisor-welcome-panel .gt-supervisor-meta-grid {
+        gap: 0.5rem !important;
+    }
+
+    #student-welcome-panel .gt-meta-chip,
+    #supervisor-welcome-panel .gt-meta-chip {
+        padding: 0.55rem 0.625rem;
+    }
+
+    #student-welcome-panel .gt-meta-chip-label,
+    #supervisor-welcome-panel .gt-meta-chip-label {
+        font-size: 0.6rem;
+    }
+
+    #student-welcome-panel .gt-meta-chip-val,
+    #student-welcome-panel .gt-meta-chip-val.text-truncate,
+    #supervisor-welcome-panel .gt-meta-chip-val {
+        font-size: 0.78rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+
+    /* Screen 2 Academic Information Cards */
+    .gt-stat-card {
+        padding: 1rem 1rem !important;
+        border-radius: 12px !important;
+    }
+
+    .gt-stat-icon {
+        width: 38px !important;
+        height: 38px !important;
+        border-radius: 10px !important;
+        font-size: 1rem !important;
+    }
+
+    .gt-stat-label {
+        font-size: 0.75rem !important;
+    }
+
+    .gt-stat-value {
+        font-size: 0.95rem !important;
+    }
+
+    /* Strictly hide white desktop topbar on mobile (< 768px) */
+    .gt-student-topbar {
+        display: none !important;
+    }
+
+    .gt-student-main-wrapper {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+
+    .gt-student-content-canvas {
+        padding-top: 0.5rem !important;
+        padding-bottom: 74px !important;
+    }
+
+    /* Screen 8 Chat Window spacing above bottom navigation */
+    .chat-window-card {
+        margin-bottom: 70px !important;
+    }
+
+    /* Drawer Signout Button */
+    .gt-mobile-drawer-signout {
+        border-color: #ef4444 !important;
+        color: #ef4444 !important;
+        background: rgba(239, 68, 68, 0.05) !important;
+    }
+}
+
+/* -------------------------------------------------------------------------
+   8. Mobile Student Header & Messages Screen Styles
+   ------------------------------------------------------------------------- */
+.gt-student-mobile-header,
+.gt-supervisor-mobile-header,
+.gt-admin-mobile-header {
+    background: linear-gradient(135deg, #0d3880 0%, #1e40af 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    height: 54px;
+    padding: 0 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.gt-mobile-brand {
+    gap: 0.6rem;
+    text-decoration: none;
+}
+
+.gt-mobile-brand-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: #2563eb;
+    border: 1.5px solid rgba(255, 255, 255, 0.4);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 1.05rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    line-height: 1;
+}
+
+.gt-mobile-brand-text {
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: -0.3px;
+    line-height: 1;
+}
+
+.gt-mobile-header-notif-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+    font-size: 1.05rem;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: background 0.15s ease;
+}
+
+.gt-mobile-header-notif-btn:hover,
+.gt-mobile-header-notif-btn:focus {
+    background: rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+}
+
+.gt-mobile-notif-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ef4444;
+    border: 1.5px solid #1e40af;
+    position: absolute;
+    top: 6px;
+    right: 7px;
+}
+
+.gt-mobile-header-avatar-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.gt-mobile-header-avatar-btn:hover,
+.gt-mobile-header-avatar-btn:focus {
+    background: rgba(255, 255, 255, 0.28);
+    border-color: rgba(255, 255, 255, 0.5);
+    color: #ffffff;
+}
+
+.gt-mobile-avatar-circle {
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 1;
+}
+
+/* Messages Hero Card (Screen 7 Reference) */
+.gt-messages-hero-card {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 16px !important;
+}
+
+.gt-hero-cap-svg {
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.05));
+    transition: transform 0.2s ease;
+}
+
+/* Conversation Cards (Screen 7 Reference) */
+.gt-conversation-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    transition: all 0.2s ease;
+}
+
+.gt-conversation-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+    border-color: #cbd5e1;
+}
+
+/* Stacked Avatar Display (Screen 7 Reference) */
+.gt-avatar-stack {
+    display: inline-flex;
+    align-items: center;
+}
+
+.gt-avatar-stack-item {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.82rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+    margin-right: -10px;
+    position: relative;
+}
+
+.gt-avatar-stack-item:last-child {
+    margin-right: 0;
+}
+
+.gt-avatar-stack-item.bg-blue {
+    background-color: #2563eb !important;
+}
+
+.gt-avatar-stack-item.bg-indigo {
+    background-color: #4f46e5 !important;
+}
+
+.gt-avatar-stack-item.bg-teal {
+    background-color: #0d9488 !important;
+}
+
+/* -------------------------------------------------------------------------
+   9. Mobile Announcements Screen Styles
+   ------------------------------------------------------------------------- */
+.gt-hero-megaphone-svg {
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.05));
+    transition: transform 0.2s ease;
+}
+
+.gt-oneway-notice-card {
+    background: #f0f7ff;
+    border: 1px solid #dbeafe;
+    border-radius: 12px;
+}
+
+.gt-announcement-card {
+    border-radius: 14px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    transition: all 0.2s ease;
+}
+
+.gt-announcement-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+    border-color: #cbd5e1;
+}
+
+/* -------------------------------------------------------------------------
+   10. Shared Mobile Student Communication Tabs
+   ------------------------------------------------------------------------- */
+.gt-communication-tabs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.gt-communication-tabs .btn {
+    font-size: 0.8125rem;
+    line-height: 1.25;
+    padding: 0.35rem 0.85rem;
+    border-radius: 50rem !important;
+    white-space: nowrap;
+    transition: all 0.15s ease-in-out;
+}
+
+.gt-communication-tabs .btn-primary {
+    background-color: #2563eb !important;
+    border-color: #2563eb !important;
+    color: #ffffff !important;
+    box-shadow: 0 1px 3px rgba(37, 99, 235, 0.25);
+}
+
+.gt-communication-tabs .btn-light {
+    background-color: #ffffff !important;
+    border-color: #e2e8f0 !important;
+    color: #475569 !important;
+}
+
+.gt-communication-tabs .btn-light:hover {
+    background-color: #f8fafc !important;
+    border-color: #cbd5e1 !important;
+    color: #1e293b !important;
+}
+
+/* -------------------------------------------------------------------------
+   11. Primary Supervisor Mobile UI Redesign (< 768px Viewports)
+   ------------------------------------------------------------------------- */
+@media (max-width: 767.98px) {
+
+    /* Hide desktop sidebar and drawer backdrop on mobile */
+    .gt-supervisor-sidebar,
+    .gt-supervisor-sidebar.show,
+    #gtSupervisorSidebar,
+    .gt-admin-sidebar,
+    .gt-admin-sidebar.show,
+    #gtAdminSidebar,
+    #gtAdminSidebarBackdrop,
+    #gtSidebarBackdrop {
+        display: none !important;
+    }
+
+    /* Full width content area on mobile */
+    .gt-supervisor-main-wrapper,
+    .gt-admin-main-wrapper {
+        margin-left: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    /* Padding for bottom nav safe area */
+    .gt-supervisor-content-canvas {
+        padding-bottom: 5.5rem !important;
+    }
+
+    /* Supervisor 5-item bottom navigation adjustments */
+    .gt-supervisor-bottom-nav {
+        height: 62px;
+        padding: 0 0.25rem;
+    }
+
+    .gt-supervisor-bottom-nav .gt-bottom-nav-item {
+        font-size: 0.65rem;
+        padding: 0.35rem 0.1rem;
+        gap: 0.12rem;
+    }
+
+    .gt-supervisor-bottom-nav .gt-bottom-nav-item i {
+        font-size: 1.2rem;
+    }
+
+    .gt-supervisor-bottom-nav .gt-bottom-badge {
+        top: 2px;
+        right: calc(50% - 14px);
+        font-size: 0.55rem;
+        font-weight: 700;
+        padding: 0.05rem 0.3rem;
+        line-height: 1.2;
+    }
+
+    /* Supervisor stat cards on mobile */
+    .gt-stat-card {
+        padding: 0.9rem 0.9rem !important;
+        border-radius: 12px !important;
+    }
+
+    .gt-stat-card .gt-stat-value {
+        font-size: 1.45rem !important;
+    }
+
+    .gt-stat-card .gt-stat-label {
+        font-size: 0.72rem !important;
+    }
+
+    .gt-stat-card .gt-stat-meta {
+        font-size: 0.68rem !important;
+    }
+
+    /* Quick action cards on mobile */
+    .gt-quick-action-card {
+        padding: 0.85rem 1rem !important;
+        border-radius: 12px !important;
+        gap: 0.75rem !important;
+    }
+
+    .gt-quick-action-card .gt-qa-icon {
+        width: 38px !important;
+        height: 38px !important;
+        font-size: 1rem !important;
+    }
+
+    .gt-quick-action-card .gt-qa-title {
+        font-size: 0.88rem !important;
+    }
+
+    .gt-quick-action-card .gt-qa-desc {
+        font-size: 0.75rem !important;
+    }
+
+    /* Admin 5-item bottom navigation adjustments */
+    .gt-admin-bottom-nav {
+        height: 62px;
+        padding: 0 0.25rem;
+    }
+
+    .gt-admin-bottom-nav .gt-bottom-nav-item {
+        font-size: 0.65rem;
+        padding: 0.35rem 0.1rem;
+        gap: 0.12rem;
+        flex: 1 1 20%;
+        max-width: 20%;
+    }
+
+    .gt-admin-bottom-nav .gt-bottom-nav-item i {
+        font-size: 1.2rem;
+    }
+
+    .gt-admin-bottom-nav .gt-bottom-badge {
+        top: 2px;
+        right: calc(50% - 14px);
+        font-size: 0.55rem;
+        font-weight: 700;
+        padding: 0.05rem 0.3rem;
+        line-height: 1.2;
+    }
+
+    /* Admin Mobile Management Hub Cards */
+    .gt-admin-hub-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 1rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .gt-admin-hub-card:active {
+        transform: scale(0.99);
+    }
+
+    .gt-admin-hub-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+        flex-shrink: 0;
+    }
+
+    /* Admin 2-Column KPI Cards on Mobile */
+    .metric-card {
+        padding: 12px 10px !important;
+        gap: 8px !important;
+        border-radius: 12px !important;
+    }
+
+    .metric-card .metric-icon {
+        width: 36px !important;
+        height: 36px !important;
+        font-size: 1.1rem !important;
+        flex-shrink: 0 !important;
+    }
+
+    .metric-card .metric-value {
+        font-size: 1.35rem !important;
+    }
+
+    .metric-card .metric-label {
+        font-size: 0.72rem !important;
+    }
+
+    /* Mobile Record Card for Roster & Listings */
+    .gt-mobile-record-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 1rem;
+        margin-bottom: 0.75rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .gt-mobile-record-card:last-child {
+        margin-bottom: 0;
+    }
+}
+
+/* =========================================================================
+   Phase 1 — Co-Supervisor / Shared Supervisor Dashboard Refinements
+   ========================================================================= */
+#supervisor-welcome-panel .gt-sup-identity-badges {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+#supervisor-welcome-panel .gt-sup-badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+#supervisor-welcome-panel .gt-sup-badge {
+    min-height: 1.65rem;
+    padding: 0.32rem 0.7rem !important;
+    display: inline-flex;
+    align-items: center;
+    line-height: 1.25;
+    border-radius: 6px !important;
+    max-width: 100%;
+    white-space: normal;
+}
+
+#supervisor-welcome-panel .gt-sup-dept-badge {
+    width: fit-content;
+    text-align: left;
+}
+
+#supervisor-welcome-panel .gt-supervisor-local-time {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem;
+    margin-top: 0.85rem;
+    margin-bottom: 0.65rem;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+    background: transparent;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: #475569;
+}
+
+#supervisor-welcome-panel .gt-supervisor-local-time-label {
+    font-weight: 600;
+    color: #64748b;
+}
+
+#supervisor-welcome-panel .gt-supervisor-local-time-val {
+    font-weight: 700;
+    color: #0f172a;
+}
+
+/* Desktop & Laptop: Four Approved KPI Boxes in One Equal-Width Horizontal Row */
+#supervisor-welcome-panel .gt-supervisor-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+    width: 100%;
+    align-items: stretch;
+}
+
+#supervisor-welcome-panel .gt-meta-chip {
+    min-width: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0.7rem 0.95rem;
+}
+
+#supervisor-welcome-panel .gt-meta-chip-label,
+#supervisor-welcome-panel .gt-meta-chip-val {
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+/* Tablet & Mobile: Balanced 2x2 KPI Grid (Zero 3+1 Wrapping) */
+@media (max-width: 991.98px) {
+    #supervisor-welcome-panel .gt-supervisor-meta-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    #supervisor-welcome-panel .gt-supervisor-local-time {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 0.84rem;
+        margin-top: 0.8rem;
+        margin-bottom: 0.65rem;
+    }
+
+    #supervisor-welcome-panel .gt-supervisor-local-time-label {
+        color: rgba(255, 255, 255, 0.82);
+    }
+
+    #supervisor-welcome-panel .gt-supervisor-local-time-val {
+        color: #ffffff;
+    }
+
+    #supervisor-welcome-panel .gt-supervisor-meta-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.625rem;
+    }
+
+    #supervisor-welcome-panel .gt-meta-chip {
+        padding: 0.625rem 0.75rem;
+    }
+}
+
+@media (max-width: 359.98px) {
+    #supervisor-welcome-panel .gt-meta-chip {
+        padding: 0.55rem 0.6rem;
+    }
+
+    #supervisor-welcome-panel .gt-meta-chip-label {
+        font-size: 0.58rem;
+        letter-spacing: 0.02em;
+    }
+
+    #supervisor-welcome-panel .gt-meta-chip-val {
+        font-size: 0.78rem;
+    }
+}
+
+/* Common Proposal Submission Deadline Card */
+.gt-deadline-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1.35rem;
+    line-height: 1;
+}
+
+.gt-deadline-icon i {
+    display: inline-flex;
+    line-height: 1;
+}
+
+.gt-deadline-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.3;
+}
+
+.gt-deadline-chip {
+    font-size: 0.74rem;
+    font-weight: 600;
+    line-height: 1.2;
+    padding: 0.3rem 0.65rem;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+}
+
+.gt-deadline-desc {
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.gt-deadline-coverage {
+    display: inline-block;
+    max-width: 100%;
+    background-color: #eff6ff;
+    color: #1e3a8a;
+    border: none;
+    box-shadow: none;
+    border-radius: 8px;
+    padding: 0.45rem 0.75rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.45;
+}
+
+/* Lower Dashboard Summary Cards: Strictly Circular Icon Backgrounds */
+.gt-summary-circle-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+.gt-summary-circle-icon i {
+    display: inline-flex;
+    line-height: 1;
+}
+
+@media (max-width: 767.98px) {
+    .gt-deadline-icon {
+        width: 46px;
+        height: 46px;
+        font-size: 1.2rem;
+    }
+
+    .gt-deadline-title {
+        font-size: 1rem;
+    }
+
+    .gt-deadline-coverage {
+        display: block;
+        width: 100%;
+        font-size: 0.8rem;
+    }
+
+    .gt-summary-metric-card {
+        padding: 0.8rem !important;
+    }
+
+    .gt-summary-metric-row {
+        gap: 0.65rem !important;
+    }
+
+    .gt-summary-circle-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1.05rem;
+    }
+}
+
+@media (max-width: 359.98px) {
+    .gt-summary-metric-card {
+        padding: 0.7rem !important;
+    }
+
+    .gt-summary-metric-row {
+        gap: 0.55rem !important;
+    }
+
+    .gt-summary-circle-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 0.95rem;
+    }
+}
+
+/* ==============================================================================
+   Phase 3: Customizable Table Columns System (Toolbar Trigger + Manage Modal)
+   ============================================================================== */
+
+.gt-manage-cols-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border-radius: 0.55rem;
+    padding: 0.34rem 0.72rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: #1e3a8a;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    white-space: nowrap;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.gt-manage-cols-btn:hover,
+.gt-manage-cols-btn:focus-visible {
+    background-color: #eff6ff;
+    border-color: #2563eb;
+    color: #1d4ed8;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.12);
+}
+
+.gt-manage-cols-btn.is-customized {
+    background-color: #eff6ff;
+    border-color: #93c5fd;
+    color: #1d4ed8;
+}
+
+.gt-manage-cols-btn-compact {
+    padding: 0.25rem 0.6rem;
+    font-size: 0.78rem;
+}
+
+.gt-manage-cols-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.08rem 0.42rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    background-color: #2563eb;
+    color: #ffffff;
+    line-height: 1.2;
+}
+
+/* Modal & Checklist */
+.gt-mc-content {
+    border-radius: 1rem;
+    overflow: hidden;
+    background-color: #ffffff;
+}
+
+.gt-mc-header {
+    padding: 1rem 1.25rem;
+    background-color: #f8fafc;
+}
+
+.gt-mc-icon-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 0.65rem;
+    background-color: #dbeafe;
+    color: #1d4ed8;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+}
+
+.gt-mc-table-chip {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.gt-mc-options-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+    max-height: min(52vh, 380px);
+    overflow-y: auto;
+    padding-right: 0.15rem;
+}
+
+.gt-mc-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.62rem 0.75rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.65rem;
+    background-color: #ffffff;
+    cursor: pointer;
+    user-select: none;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+    margin: 0;
+}
+
+.gt-mc-option:hover:not(.gt-mc-option-locked) {
+    border-color: #93c5fd;
+    background-color: #f8fafc;
+}
+
+.gt-mc-option.is-checked {
+    border-color: #bfdbfe;
+    background-color: #f8fbff;
+}
+
+.gt-mc-option-locked {
+    background-color: #f8fafc;
+    border-style: dashed;
+    border-color: #cbd5e1;
+    cursor: not-allowed;
+}
+
+.gt-mc-option-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-width: 0;
+}
+
+.gt-mc-checkbox {
+    margin-top: 0;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.gt-mc-option-locked .gt-mc-checkbox {
+    cursor: not-allowed;
+}
+
+.gt-mc-option-label {
+    font-size: 0.855rem;
+    font-weight: 600;
+    color: #1e293b;
+    line-height: 1.25;
+    word-break: break-word;
+}
+
+.gt-mc-required-badge {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: #475569;
+    background-color: #e2e8f0;
+    padding: 0.15rem 0.45rem;
+    border-radius: 999px;
+}
+
+.gt-mc-note {
+    font-size: 0.76rem;
+    color: #64748b;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.55rem;
+    padding: 0.5rem 0.75rem;
+}
+
+.gt-mc-footer {
+    padding: 0.85rem 1.25rem;
+    background-color: #f8fafc;
+}
+
+@media (max-width: 575.98px) {
+    .gt-mc-options-list {
+        grid-template-columns: minmax(0, 1fr);
+        max-height: 48vh;
+    }
+
+    .gt-mc-modal .modal-dialog {
+        margin: auto 0 0 0;
+        max-width: 100%;
+        min-height: 100%;
+        align-items: flex-end;
+    }
+
+    .gt-mc-content {
+        border-radius: 1.15rem 1.15rem 0 0;
+        max-height: 85vh;
+    }
+
+    .gt-mc-footer {
+        padding-bottom: max(0.95rem, env(safe-area-inset-bottom));
+    }
+
+    .gt-mc-action-btn,
+    #gtMcDoneBtn {
+        flex: 1 1 auto;
+    }
+}
+
+/* =========================================================================
+ * Phase 4: Customizable Dashboard System & Widget Library
+ * ========================================================================= */
+.gt-dash-customize-btn {
+    border-radius: 0.65rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    transition: all 0.18s ease;
+}
+
+.gt-dash-customize-btn.active {
+    background-color: #1d4ed8;
+    color: #ffffff;
+    border-color: #1d4ed8;
+}
+
+.gt-dash-custom-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background-color: #16a34a;
+    display: inline-block;
+}
+
+.gt-dash-edit-bar {
+    background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+    border: 1.5px solid #bfdbfe;
+    border-radius: 0.9rem;
+    padding: 0.9rem 1.1rem;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.08);
+}
+
+.gt-dash-edit-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 0.65rem;
+    background: #dbeafe;
+    color: #1d4ed8;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+
+.gt-dash-edit-heading {
+    font-size: 0.95rem;
+}
+
+.gt-dash-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: stretch;
+    width: 100%;
+    max-width: 100%;
+}
+
+.gt-dash-widget {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    position: relative;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.gt-dash-widget[hidden] {
+    display: none !important;
+}
+
+.gt-dash-grid:not(.gt-dash-editing) .gt-dash-widget-empty-silent {
+    display: none;
+}
+
+.gt-dash-widget-empty-note {
+    display: none;
+}
+
+.gt-dash-grid.gt-dash-editing .gt-dash-widget-empty-note {
+    display: block;
+}
+
+.gt-dash-widget-body {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.gt-dash-widget-body>.card,
+.gt-dash-widget-body>.metric-card,
+.gt-dash-widget-body>.gt-card,
+.gt-dash-widget-body>.gt-deadline-card,
+.gt-dash-widget-body>.gt-workflow-card {
+    flex: 1 1 auto;
+    margin-bottom: 0 !important;
+}
+
+.gt-dash-span-3 {
+    grid-column: span 3;
+}
+
+.gt-dash-span-4 {
+    grid-column: span 4;
+}
+
+.gt-dash-span-6 {
+    grid-column: span 6;
+}
+
+.gt-dash-span-8 {
+    grid-column: span 8;
+}
+
+.gt-dash-span-12 {
+    grid-column: span 12;
+}
+
+.gt-dash-widget-chrome {
+    display: none;
+}
+
+.gt-dash-grid.gt-dash-editing .gt-dash-widget {
+    border: 1.5px dashed #93c5fd;
+    border-radius: 0.85rem;
+    padding: 0.5rem;
+    background-color: rgba(248, 250, 252, 0.72);
+}
+
+.gt-dash-grid.gt-dash-editing .gt-dash-widget-chrome {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem;
+    padding: 0.35rem 0.55rem;
+    margin-bottom: 0.5rem;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.6rem;
+}
+
+.gt-dash-drag-handle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    cursor: grab;
+    padding: 0.1rem 0.2rem;
+    border-radius: 0.3rem;
+}
+
+.gt-dash-drag-handle:hover {
+    background-color: #f1f5f9;
+    color: #1d4ed8;
+}
+
+.gt-dash-chrome-title {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #1e293b;
+    max-width: 240px;
+}
+
+.gt-dash-ctrl-btn,
+.gt-dash-cat-pill {
+    padding: 0.18rem 0.48rem;
+    font-size: 0.74rem;
+    line-height: 1.25;
+    border-radius: 0.4rem;
+}
+
+.gt-dash-ctrl-select {
+    font-size: 0.73rem;
+    padding: 0.16rem 1.5rem 0.16rem 0.45rem;
+    width: auto;
+    min-width: 90px;
+    max-width: 145px;
+    border-radius: 0.4rem;
+}
+
+.gt-dash-widget.is-dragging {
+    opacity: 0.55;
+    transform: scale(0.985);
+}
+
+.gt-dash-widget.is-drop-target {
+    border-color: #1d4ed8 !important;
+    background-color: #eff6ff !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.22);
+}
+
+.gt-dash-chart-box {
+    position: relative;
+    width: 100%;
+    min-height: 210px;
+}
+
+.gt-dash-chart-empty {
+    min-height: 195px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background-color: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+}
+
+/* Add Widget Library Modal */
+.gt-dash-modal-content {
+    border-radius: 1rem;
+    overflow: hidden;
+}
+
+.gt-dash-modal-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 0.75rem;
+    background: #eff6ff;
+    color: #1d4ed8;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+}
+
+.gt-dash-modal-search {
+    max-width: 230px;
+}
+
+.gt-dash-catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+    max-height: 54vh;
+    overflow-y: auto;
+    padding-right: 0.15rem;
+}
+
+.gt-dash-catalog-card {
+    display: flex;
+    flex-direction: column;
+    padding: 0.9rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.8rem;
+    background: #ffffff;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.gt-dash-catalog-card:hover {
+    border-color: #93c5fd;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+.gt-dash-catalog-card.is-added {
+    background-color: #f8fafc;
+    border-color: #cbd5e1;
+}
+
+.gt-dash-catalog-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 0.6rem;
+    background: #eff6ff;
+    color: #1d4ed8;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+
+.gt-dash-qa-single-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 1rem 1.1rem;
+    border-radius: 0.85rem;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    text-decoration: none;
+    color: #0f172a;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    height: 100%;
+}
+
+.gt-dash-qa-single-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07);
+    border-color: #93c5fd;
+    color: #1d4ed8;
+}
+
+@media (max-width: 1199.98px) {
+
+    .gt-dash-span-3,
+    .gt-dash-span-4 {
+        grid-column: span 6;
+    }
+
+    .gt-dash-span-8 {
+        grid-column: span 12;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .gt-dash-span-6 {
+        grid-column: span 12;
+    }
+
+    .gt-dash-catalog-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .gt-dash-modal-search {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .gt-dash-grid {
+        gap: 0.85rem;
+    }
+
+    .gt-dash-span-3,
+    .gt-dash-span-4,
+    .gt-dash-span-6,
+    .gt-dash-span-8,
+    .gt-dash-span-12 {
+        grid-column: span 12 !important;
+    }
+
+    .gt-dash-edit-actions {
+        width: 100%;
+    }
+
+    .gt-dash-edit-actions .btn {
+        flex: 1 1 calc(50% - 0.5rem);
+    }
+
+    .gt-dash-drag-handle {
+        display: none;
+    }
+
+    .gt-dash-modal .modal-dialog {
+        margin: auto 0 0 0;
+        max-width: 100%;
+        min-height: 100%;
+        align-items: flex-end;
+    }
+
+    .gt-dash-modal-content {
+        border-radius: 1.15rem 1.15rem 0 0;
+        max-height: 88vh;
+    }
+
+    .gt-dash-modal-footer {
+        padding-bottom: max(0.95rem, env(safe-area-inset-bottom));
+    }
+}
+
+
+
+
+
+
+
+/* Student Portal: Icon-only utility / quick buttons (scoped strictly to student body) */
+.gt-student-body .gt-smart-back-btn {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    padding: 0 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+}
+
+.gt-student-body .gt-smart-back-btn>span {
+    display: none !important;
+}
+
+.gt-student-body .gt-smart-back-btn>i {
+    margin: 0 !important;
+    font-size: 1rem;
+    line-height: 1;
+}
+
+.gt-student-body .gt-icon-util-btn {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+.gt-student-body .gt-icon-util-btn>i {
+    margin: 0 !important;
+    font-size: 0.95rem;
+    line-height: 1;
+}
+
+.gt-student-body .gt-icon-util-btn.rounded-pill,
+.gt-student-body .gt-icon-util-btn.rounded-circle {
+    border-radius: 50% !important;
+}
+
+/* Student Portal: Unified Responsive Communication Tab Bar */
+.gt-student-body .gt-comm-tabs-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+}
+
+.gt-student-body .gt-comm-tabs-row::-webkit-scrollbar {
+    display: none;
+}
+
+.gt-student-body .gt-comm-tabs-row>a {
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+
+.gt-student-body .gt-comm-page-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.85rem;
+}
+
+.gt-student-body .gt-comm-page-title-group {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+/* Student Portal: WhatsApp-style Fixed App-Shell on Communication Pages (Desktop/Laptop/Tablet >= 768px) */
+@media (min-width: 768px) {
+    .gt-student-body:has(.gt-comm-shell) .gt-student-content-canvas {
+        height: 100dvh;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .gt-student-body:has(.gt-comm-shell) .gt-student-content-canvas>.container-fluid {
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        padding-top: 1rem !important;
+        padding-bottom: 1rem !important;
+    }
+
+    .gt-student-body .gt-comm-desktop-wrap {
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex !important;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    .gt-student-body .gt-comm-shell {
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+    }
+
+    .gt-student-body .gt-comm-shell>.gt-comm-col {
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .gt-student-body .gt-comm-scroll-card {
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        margin-bottom: 0 !important;
+    }
+
+    .gt-student-body .gt-comm-scroll-card>.gt-card-header {
+        flex-shrink: 0;
+    }
+
+    .gt-student-body .gt-comm-scroll-body {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .gt-student-body .gt-comm-shell .chat-window-card {
+        flex: 1 1 auto;
+        min-height: 0 !important;
+        height: auto !important;
+        max-height: none !important;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    .gt-student-body .gt-comm-shell .chat-header,
+    .gt-student-body .gt-comm-shell .chat-composer-footer {
+        flex-shrink: 0;
+    }
+
+    .gt-student-body .gt-comm-shell .chat-messages-container {
+        flex: 1 1 auto;
+        min-height: 0 !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+/* Student Portal: Hide duplicate in-page Back buttons on Desktop/Tablet (now unified in top header) */
+@media (min-width: 768px) {
+    .gt-student-body .gt-student-content-canvas .gt-smart-back-btn {
+        display: none !important;
+    }
+}
+
+/* Student Portal: Subtle WhatsApp-style inline notice pill (replaces bulky alert banners) */
+.gt-student-body .gt-comm-notice-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    line-height: 1.3;
+    color: #475569;
+    background-color: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    max-width: 100%;
+    text-align: center;
+}
+
+.gt-student-body .gt-comm-notice-pill--warning {
+    color: #854d0e;
+    background-color: #fefce8;
+    border-color: #fef08a;
+}
+
+/* Student Portal: Collapsible Desktop Sidebar Toggle (scoped strictly to >= 992px & student body) */
+@media (min-width: 992px) {
+    .gt-student-body .gt-student-sidebar {
+        transition: transform 0.22s ease;
+    }
+
+    .gt-student-body .gt-student-main-wrapper {
+        transition: margin-left 0.22s ease, width 0.22s ease;
+    }
+
+    .gt-student-body .gt-sidebar-collapse-btn {
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        flex-shrink: 0;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.08);
+        color: #e2e8f0;
+        border-radius: 7px;
+        cursor: pointer;
+        padding: 0;
+        margin-left: 0.2rem;
+        transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .gt-student-body .gt-sidebar-brand-container {
+        padding-left: 0.85rem !important;
+        padding-right: 0.65rem !important;
+    }
+
+    .gt-student-body .gt-sidebar-brand-copy .gt-sidebar-subtitle {
+        font-size: 0.64rem !important;
+        white-space: nowrap;
+    }
+
+    .gt-student-body .gt-sidebar-brand-divider {
+        margin: 0 0.45rem !important;
+    }
+
+    .gt-student-body .gt-sidebar-collapse-btn:hover {
+        background: rgba(255, 255, 255, 0.18);
+        color: #ffffff;
+    }
+
+    .gt-student-body .gt-sidebar-expand-btn {
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        min-width: 34px;
+        flex-shrink: 0;
+        border: 1px solid #cbd5e1;
+        background: #ffffff;
+        color: #334155;
+        border-radius: 8px;
+        cursor: pointer;
+        padding: 0;
+        transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .gt-student-body .gt-sidebar-expand-btn:hover {
+        background: #eff6ff;
+        color: #2563eb;
+        border-color: #93c5fd;
+    }
+
+    .gt-student-body.gt-student-sidebar-collapsed .gt-student-sidebar {
+        transform: translateX(-100%);
+    }
+
+    .gt-student-body.gt-student-sidebar-collapsed .gt-student-main-wrapper {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+
+    .gt-student-body.gt-student-sidebar-collapsed .gt-sidebar-expand-btn {
+        display: inline-flex !important;
+    }
+}
+
+/* Student Communication Landing Page (scoped strictly to .gt-comm-hub) */
+.gt-comm-hub {
+    padding: 0.25rem 0 1.5rem;
+    max-width: 1180px;
+}
+
+.gt-comm-hub-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.gt-comm-hub-title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.2;
+    margin: 0 0 0.3rem;
+}
+
+.gt-comm-hub-subtitle {
+    font-size: 0.95rem;
+    color: #64748b;
+    line-height: 1.45;
+}
+
+.gt-comm-hub-role-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.42rem 0.95rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+    color: #ffffff;
+    background-color: #2563eb;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.22);
+}
+
+.gt-comm-hub-role-leader {
+    background-color: #1d4ed8;
+}
+
+.gt-comm-hub-role-member {
+    background-color: #334155;
+    box-shadow: 0 2px 8px rgba(51, 65, 85, 0.18);
+}
+
+.gt-comm-hub-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1.5rem;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.gt-comm-hub-card:hover,
+.gt-comm-hub-card:focus-visible {
+    border-color: #93c5fd;
+    box-shadow: 0 10px 24px rgba(37, 99, 235, 0.1);
+    transform: translateY(-2px);
+    color: inherit;
+    outline: none;
+}
+
+.gt-comm-hub-card:focus-visible {
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25), 0 10px 24px rgba(37, 99, 235, 0.1);
+}
+
+.gt-comm-hub-card--disabled {
+    opacity: 0.72;
+    cursor: default;
+}
+
+.gt-comm-hub-card--disabled:hover {
+    transform: none;
+    border-color: #e2e8f0;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+.gt-comm-hub-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+}
+
+.gt-comm-hub-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background-color: #eff6ff;
+    color: #2563eb;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.7rem;
+    flex-shrink: 0;
+}
+
+.gt-comm-hub-unread {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.35rem 0.65rem;
+    letter-spacing: 0.01em;
+}
+
+.gt-comm-hub-card-body {
+    flex: 1 1 auto;
+    margin-bottom: 1.15rem;
+}
+
+.gt-comm-hub-card-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 0.35rem;
+    line-height: 1.3;
+}
+
+.gt-comm-hub-card-desc {
+    font-size: 0.9rem;
+    color: #64748b;
+    line-height: 1.45;
+}
+
+.gt-comm-hub-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: auto;
+}
+
+.gt-comm-hub-meta {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    background-color: #f1f5f9;
+    color: #334155;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.gt-comm-hub-arrow {
+    color: #2563eb;
+    font-size: 1.15rem;
+    transition: transform 0.18s ease;
+}
+
+.gt-comm-hub-card:hover .gt-comm-hub-arrow,
+.gt-comm-hub-card:focus-visible .gt-comm-hub-arrow {
+    transform: translateX(3px);
+}
+
+.gt-comm-hub-hint {
+    margin-top: 1.25rem;
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+@media (max-width: 767.98px) {
+    .gt-comm-hub {
+        padding-bottom: 5.5rem;
+    }
+
+    .gt-comm-hub-header {
+        margin-bottom: 1rem;
+    }
+
+    .gt-comm-hub-title {
+        font-size: 1.45rem;
+    }
+
+    .gt-comm-hub-subtitle {
+        font-size: 0.88rem;
+    }
+
+    .gt-comm-hub-card {
+        padding: 1.15rem;
+        border-radius: 16px;
+    }
+
+    .gt-comm-hub-card-top {
+        margin-bottom: 0.85rem;
+    }
+
+    .gt-comm-hub-icon {
+        width: 52px;
+        height: 52px;
+        font-size: 1.4rem;
+    }
+
+    .gt-comm-hub-card-title {
+        font-size: 1.08rem;
+    }
+}
+
+/* Student Contact Supervisor: WhatsApp Web-style Two-Panel Layout & Mobile List-to-Chat */
+.gt-sup-wa-shell {
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+}
+
+.gt-sup-wa-sidebar {
+    width: 30%;
+    min-width: 270px;
+    max-width: 360px;
+    flex: 0 0 30%;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    border-right: 1px solid #e2e8f0;
+    background: #ffffff;
+}
+
+.gt-sup-wa-sidebar-head {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.gt-sup-wa-sidebar-title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.25;
+}
+
+.gt-sup-wa-sidebar-sub {
+    font-size: 0.74rem;
+    color: #64748b;
+    line-height: 1.25;
+}
+
+.gt-sup-wa-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.gt-sup-wa-item {
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    border: 0;
+    border-bottom: 1px solid #f1f5f9;
+    border-left: 3px solid transparent;
+    background: #ffffff;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.gt-sup-wa-item:hover {
+    background: #f8fafc;
+}
+
+.gt-sup-wa-item.active {
+    background: #eff6ff;
+    border-left-color: #2563eb;
+}
+
+.gt-sup-wa-item--restricted {
+    background: #fcfcfd;
+}
+
+.gt-sup-wa-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.gt-sup-wa-avatar--primary {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.gt-sup-wa-avatar--cosup {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.gt-sup-wa-item-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+}
+
+.gt-sup-wa-item-top,
+.gt-sup-wa-item-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.gt-sup-wa-item-name {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.gt-sup-wa-item-time {
+    font-size: 0.7rem;
+    color: #64748b;
+    flex-shrink: 0;
+}
+
+.gt-sup-wa-item-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.gt-sup-role-badge {
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 0.12rem 0.48rem;
+    border-radius: 999px;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.gt-sup-role-primary {
+    background: #dbeafe;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+}
+
+.gt-sup-role-cosup {
+    background: #f1f5f9;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+}
+
+.gt-sup-ctx-code {
+    font-size: 0.64rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: #64748b;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 0.08rem 0.35rem;
+    border-radius: 4px;
+}
+
+.gt-sup-restricted-pill {
+    font-size: 0.63rem;
+    font-weight: 600;
+    color: #92400e;
+    background: #fef3c7;
+    border: 1px solid #fde68a;
+    padding: 0.08rem 0.4rem;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+}
+
+.gt-sup-wa-item-preview {
+    font-size: 0.78rem;
+    color: #64748b;
+}
+
+.gt-sup-wa-unread {
+    font-size: 0.68rem;
+    min-width: 20px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.gt-sup-wa-main {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.gt-sup-wa-main .chat-window-card:not(.d-none) {
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+.gt-sup-wa-main .chat-window-card.d-none,
+.gt-sup-wa-main .gt-sup-wa-restricted-panel.d-none,
+.gt-sup-wa-main .gt-sup-wa-placeholder.d-none {
+    display: none !important;
+}
+.gt-sup-wa-placeholder {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem 1.5rem;
+    background: #f8fafc;
+}
+.gt-sup-wa-placeholder-icon {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: #eff6ff;
+    color: #2563eb;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    border: 1px solid #dbeafe;
+}
+
+.gt-sup-wa-restricted-panel {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: #f8fafc;
+}
+
+.gt-sup-wa-restricted-body {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem 1.5rem;
+}
+
+.gt-sup-wa-empty-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    color: #64748b;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+/* Desktop >= 992px: ensure both panels stay visible side-by-side and fit viewport height */
+@media (min-width: 992px) {
+    .gt-sup-wa-shell {
+        min-height: 0;
+        height: 100%;
+    }
+
+    .gt-sup-wa-shell .gt-sup-wa-sidebar,
+    .gt-sup-wa-shell .gt-sup-wa-main {
+        display: flex !important;
+    }
+
+    .gt-sup-wa-main .chat-header {
+        padding: 0.7rem 1rem !important;
+    }
+
+    .gt-sup-wa-main .chat-footer {
+        padding: 0.6rem 0.9rem !important;
+        flex-shrink: 0 !important;
+    }
+
+    .gt-sup-wa-main .chat-messages-container {
+        padding: 0.85rem 1rem !important;
+    }
+}
+
+/* Tablet & Mobile < 992px: clean list-to-chat flow */
+@media (max-width: 991.98px) {
+    .gt-sup-wa-shell {
+        flex-direction: column;
+        border-radius: 12px;
+    }
+
+    .gt-sup-wa-sidebar {
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+        flex: 1 1 auto;
+        border-right: 0;
+    }
+
+    .gt-sup-wa-main {
+        flex: 1 1 auto;
+        width: 100%;
+    }
+
+    .gt-sup-wa-shell.is-list-mode .gt-sup-wa-sidebar {
+        display: flex;
+    }
+
+    .gt-sup-wa-shell.is-list-mode .gt-sup-wa-main {
+        display: none;
+    }
+
+    .gt-sup-wa-shell.is-chat-mode .gt-sup-wa-sidebar {
+        display: none;
+    }
+
+    .gt-sup-wa-shell.is-chat-mode .gt-sup-wa-main {
+        display: flex;
+    }
+
+    .gt-stu-sup-chat-page.is-list-mode .gt-stu-sup-chat-head {
+        display: none !important;
+    }
+}
+
+/* Student Communication Sub-Pages: Seamless Edge-to-Edge Full-Bleed Layout (no nested box container) */
+@media (min-width: 768px) {
+    .gt-student-body:has(.gt-comm-shell) .gt-student-content-canvas {
+        height: 100dvh !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+    }
+    .gt-student-body:has(.gt-comm-shell) .gt-student-content-canvas > .container-fluid {
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: none !important;
+        height: 100%;
+    }
+    .gt-student-body .gt-comm-shell,
+    .gt-student-body .gt-comm-shell > .gt-comm-col {
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: none !important;
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+    }
+    .gt-student-body .gt-comm-scroll-card,
+    .gt-student-body .gt-sup-wa-shell {
+        margin: 0 !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        height: 100% !important;
+    }
+    .gt-student-body .gt-comm-shell .chat-window-card:not(.d-none) {
+        border: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+    }
+}
+
+/* Student Communication Hub: Deep Navy Hero Banner & Color-Coded Cards (localhost) */
+.gt-comm-hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.5rem 2rem;
+    margin-bottom: 1.35rem;
+    border-radius: 18px;
+    background: linear-gradient(125deg, #07142b 0%, #0b2452 58%, #0f3a8a 100%);
+    color: #ffffff;
+    box-shadow: 0 8px 24px rgba(7, 20, 43, 0.16);
+}
+.gt-comm-hero-glow {
+    position: absolute;
+    right: -60px;
+    bottom: -90px;
+    width: 340px;
+    height: 240px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.45) 0%, rgba(37, 99, 235, 0) 72%);
+    pointer-events: none;
+}
+.gt-comm-hero-content {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+}
+.gt-comm-hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #93c5fd;
+    margin-bottom: 0.45rem;
+}
+.gt-comm-hero-bar {
+    width: 3px;
+    height: 12px;
+    border-radius: 2px;
+    background: #3b82f6;
+}
+.gt-comm-hero-title {
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.15;
+    margin: 0 0 0.35rem;
+}
+.gt-comm-hero-subtitle {
+    font-size: 0.95rem;
+    color: #cbd5e1;
+    line-height: 1.4;
+}
+.gt-comm-hero-art {
+    position: relative;
+    z-index: 1;
+    align-items: center;
+    justify-content: center;
+    width: 82px;
+    height: 82px;
+    flex-shrink: 0;
+    border-radius: 22px;
+    background: rgba(59, 130, 246, 0.16);
+    border: 1px solid rgba(147, 197, 253, 0.25);
+    color: #ffffff;
+    font-size: 2.35rem;
+}
+.gt-comm-hub .gt-comm-hub-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 14px;
+    font-size: 1.6rem;
+}
+.gt-comm-tone-blue {
+    background-color: #eff6ff !important;
+    color: #2563eb !important;
+}
+.gt-comm-tone-amber {
+    background-color: #fff7ed !important;
+    color: #ea580c !important;
+}
+.gt-comm-tone-green {
+    background-color: #ecfdf5 !important;
+    color: #16a34a !important;
+}
+.gt-comm-tone-indigo {
+    background-color: #eef2ff !important;
+    color: #4f46e5 !important;
+}
+.gt-comm-hub-card-action {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-top: 0.85rem;
+    margin-top: auto;
+    border-top: 1px solid #f1f5f9;
+}
+.gt-comm-hub-action-label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #2563eb;
+}
+@media (max-width: 767.98px) {
+    .gt-comm-hero {
+        padding: 1.15rem 1.25rem;
+        border-radius: 16px;
+        margin-bottom: 1rem;
+    }
+    .gt-comm-hero-title {
+        font-size: 1.45rem;
+    }
+    .gt-comm-hero-subtitle {
+        font-size: 0.86rem;
+    }
+}
+
+/* Student Desktop Dashboard Intro Card (soft blue gradient + wave, duplication-free) */
+.gt-stu-intro-card {
+    position: relative;
+    overflow: hidden;
+    padding: 1.35rem 1.5rem;
+    border-radius: 18px;
+    background: linear-gradient(115deg, #f8fbff 0%, #eaf3ff 55%, #dbeafe 100%);
+    border: 1px solid #d6e6ff;
+    box-shadow: 0 4px 18px rgba(37, 99, 235, 0.08);
+}
+.gt-stu-intro-wave {
+    position: absolute;
+    right: -70px;
+    bottom: -95px;
+    width: 380px;
+    height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(37, 99, 235, 0.28) 0%, rgba(59, 130, 246, 0.12) 45%, rgba(59, 130, 246, 0) 72%);
+    pointer-events: none;
+}
+.gt-stu-intro-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+.gt-stu-intro-avatar {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: #0b1b3a;
+    color: #ffffff;
+    border: 3px solid #ffffff;
+    box-shadow: 0 4px 12px rgba(11, 27, 58, 0.18);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.55rem;
+    font-weight: 800;
+}
+.gt-stu-intro-kicker {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #2563eb;
+    margin-bottom: 0.15rem;
+}
+.gt-stu-intro-greeting {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+.gt-stu-intro-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 0.55rem;
+}
+.gt-stu-intro-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.28rem 0.65rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid #dbeafe;
+    color: #1e293b;
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.25;
+}
+.gt-stu-intro-role {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.42rem 0.9rem;
+    border-radius: 999px;
+    background: #1d4ed8;
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+    box-shadow: 0 3px 10px rgba(29, 78, 216, 0.24);
+}

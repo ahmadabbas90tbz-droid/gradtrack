@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="GradTrack Logo">
+  <defs>
+    <linearGradient id="gtCapTop" x1="12" y1="8" x2="54" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <linearGradient id="gtSwooshGrad" x1="12" y1="54" x2="56" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="55%" stop-color="#1684FF"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="gtTasselGrad" x1="13" y1="21" x2="13" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Stylized Bold White 'G' Letterform -->
+  <path d="M44.5 29.8C42.2 26.8 38.3 25 33.6 25C25.9 25 20.6 30.2 20.6 37.3C20.6 44.5 26.1 49.4 33.8 49.4C39.6 49.4 44.1 46.5 45.4 41.3H34.2V35.6H52.2C52.4 36.7 52.5 37.9 52.5 39.1C52.5 48.7 45.1 55.4 33.8 55.4C22.2 55.4 13.8 47.6 13.8 37.3C13.8 27 22.3 19.2 33.8 19.2C40.4 19.2 46.1 21.7 49.6 25.8L44.5 29.8Z" fill="#FFFFFF"/>
+
+  <!-- Graduation Mortarboard Cap Crown (Seated on top of the G) -->
+  <path d="M21 20.5L21 25.2C25.2 27.2 38.5 27.2 43.2 24.4L43.2 19.8L32.4 23.6L21 20.5Z" fill="#CBD5E1"/>
+
+  <!-- Graduation Mortarboard Top Diamond (Slightly tilted for dynamic academic look) -->
+  <path d="M8.5 17.8L32.8 8.2L56.2 15.2L32.2 24.2L8.5 17.8Z" fill="url(#gtCapTop)"/>
+
+  <!-- Tassel Cord, Knot & Hanging Tassel on Left -->
+  <path d="M32.4 16.2L15.2 19.4L15.2 29.6" stroke="url(#gtTasselGrad)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="15.2" cy="30.6" r="2.1" fill="#FBBF24"/>
+  <path d="M13.6 32.3L16.8 32.3L17.6 38.2C16.2 38.9 14.2 38.9 12.8 38.2L13.6 32.3Z" fill="url(#gtTasselGrad)"/>
+
+  <!-- Dynamic Cyan-Blue Orbital Swoosh Under the G -->
+  <path d="M11.5 48.2C18.8 56.6 34.8 58.6 47.4 51.6C53.2 48.4 57.1 43.7 58.6 38.6C55.4 45.6 46.9 51.4 35.8 52.3C24.8 53.2 15.8 50.8 11.5 48.2Z" fill="url(#gtSwooshGrad)"/>
+  <path d="M15.4 52.1C23.5 58.3 37.8 59.3 48.2 52.8C51.8 50.5 54.6 47.6 56.4 44.3C52.6 49.5 44.8 53.6 34.8 54.2C26.4 54.7 19.4 53.5 15.4 52.1Z" fill="#38BDF8" opacity="0.85"/>
+</svg>
+
